@@ -1,1 +1,120 @@
+import tkinter as tk
+from tkinter import messagebox
+
+# --- DATA -----------------------------------------------------
+
+questions = [
+
+    {
+        "question": "¿Dónde se encuentra la Iglesia Borgund Stave Church?",
+        "options": ["Inglaterra", "Islandia", "Noruega", "Irlanda"],
+        "answer": "Noruega"
+    },
+
+    {
+        "question": "La guerra de Troya fue un conflicto entre:",
+        "options": ["Aqueos y Griegos", "Egipcios y Babilónicos", "Aqueos y Troyanos", "Filisteos y Troyanos"],
+        "answer": "Aqueos y Troyanos"
+    },
+
+    {
+        "question":"¿Qué monarca presidió la época de la Ilustración Rusa?",
+        "options": ["Enrique III", "Alexander El Grande", "Fernando II de Aragón", "Catalina II"],
+        "answer": "Catalina II"
+    },
+
+    {
+        "question": "El personaje James Moriarty es el antagonista de:",
+        "options": ["Sherlock Holmes", "El retrato de Dorian Grey", "Orgullo y Prejuicio", "La puerta del destino"],
+        "answer": "Sherlock Holmes"
+    },
+
+    {
+        "question": "La caída de Constantinopla se dió en el año:",
+        "options": ["1785", "1420", "1850", "1453"],
+        "answer": "1453"
+    }
+]
+
+# --- APP ------------------------------------------------------
+
+class TriviaApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Trivia Game")
+        self.root.geometry("700x600")
+        self.index = 0
+        self.score = 0
+
+        # --- MAIN UI FRAME ---
+        self.frame = tk.Frame(self.root, bg="black", padx=20, pady=20)
+        self.frame.pack(fill="both", expand=True)
+
+        # --- QUESTION BOX ---
+        self.question_label = tk.Label(
+            self.frame,
+            text="",
+            font=("Arial", 18, "bold"),
+            bg="thistle",
+            wraplength=450,
+            relief="raised",
+            padx=10,
+            pady=10
+        )
+        self.question_label.pack(fill="x", pady=10)
+
+        # --- ANSWER BUTTONS ---
+        self.buttons = []
+        for i in range(4):
+            btn = tk.Button(
+                self.frame,
+                text="",
+                font=("Arial", 14),
+                height=2,
+                bg="NavajoWhite2",
+                fg="white",
+                relief="raised",
+                command=lambda i=i: self.check_answer(i)
+            )
+            btn.pack(fill="x", pady=5)
+            self.buttons.append(btn)
+
+        self.load_question()
+
+    # --- LOGIC ------------------------------------------------
+
+    def load_question(self):
+        q = questions[self.index]
+        self.correct = q["answer"]
+
+        self.question_label.config(text=q["question"])
+
+        # Setup answer text for each box
+        for btn, option in zip(self.buttons, q["options"]):
+            btn.config(text=option)
+
+    def check_answer(self, index):
+        selected = self.buttons[index].cget("text")
+
+        if selected == self.correct:
+            self.score += 1
+
+        self.index += 1
+
+        if self.index < len(questions):
+            self.load_question()
+        else:
+            self.end_game()
+
+    def end_game(self):
+        messagebox.showinfo("Game Over", f"You scored: {self.score}/{len(questions)}")
+        self.root.destroy()
+    
+
+
+# --- RUN ------------------------------------------------------
+
+root = tk.Tk()
+app = TriviaApp(root)
+root.mainloop()
 
